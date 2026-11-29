@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LockCaster — Free Android App for VeraCrypt Containers and Private Media by NoTech Studios</title>
+  <meta name="description" content="LockCaster is a free Android app that opens VeraCrypt containers and network drives on your phone, plays your videos, photos and PDFs, and casts them to your TV. Read-only, no ads, no tracking." />
+  <link rel="canonical" href="https://www.notechstudios.com/lockcaster-releases/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.notechstudios.com/lockcaster-releases/" />
+  <meta property="og:title" content="LockCaster — Your media, secure, anywhere" />
+  <meta property="og:description" content="LockCaster is a free Android app that opens VeraCrypt containers and network drives on your phone, plays your videos, photos and PDFs, and casts them to your TV. Read-only, no ads, no tracking." />
+  <meta property="og:image" content="https://www.notechstudios.com/lockcaster-releases/lockcaster_icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LockCaster",
+    "operatingSystem": "Android",
+    "applicationCategory": "MultimediaApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "NoTech Studios",
+      "url": "https://www.notechstudios.com/"
+    },
+    "description": "A free Android app that unlocks VeraCrypt containers on network drives and on the phone, views photos, videos and PDFs, and casts them to Chromecast, Roku and DLNA TVs. Read-only and private.",
+    "url": "https://www.notechstudios.com/lockcaster-releases/",
+    "image": "https://www.notechstudios.com/lockcaster-releases/lockcaster_icon.png"
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d0d0d;
+      color: #f0f0f0;
+      min-height: 100vh;
+    }
+
+    .site-nav {
+      padding: 12px 32px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .site-nav a {
+      color: #888;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.15s;
+    }
+
+    .site-nav a:hover { color: #f0f0f0; }
+
+    header {
+      background: #111;
+      border-bottom: 1px solid #222;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header img.icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header span {
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+    }
+
+    .hero h2 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #aaa;
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .download-btn {
+      display: inline-block;
+      background: #4da3ff;
+      color: #111;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .download-btn:hover { background: #74b8ff; }
+
+    .version-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #555;
+    }
+
+    .features {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .feature {
+      background: #161616;
+      border: 1px solid #222;
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .feature .icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .feature p {
+      font-size: 0.88rem;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    .screenshots {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .screenshots h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .screenshot-grid img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #222;
+    }
+
+    @media (max-width: 760px) {
+      .screenshot-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .install {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .install h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .install ol {
+      padding-left: 20px;
+      color: #aaa;
+      line-height: 2;
+      font-size: 0.95rem;
+    }
+
+    .install ol li a {
+      color: #4da3ff;
+    }
+
+    .support {
+      text-align: center;
+      padding: 40px 24px 20px;
+    }
+
+    .support p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 14px;
+    }
+
+    .kofi-btn {
+      display: inline-block;
+      background: #1a6fd4;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .kofi-btn:hover { background: #3385e0; }
+
+    .secondary-btn {
+      display: inline-block;
+      margin-left: 10px;
+      color: #4da3ff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 24px;
+      border: 1px solid #2a3b55;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .secondary-btn:hover { border-color: #4da3ff; }
+
+    .install h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 28px 0 10px;
+    }
+
+    .install p {
+      color: #aaa;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .install code {
+      background: #1a1a1a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      border-top: 1px solid #1a1a1a;
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: #444;
+    }
+  </style>
+
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="https://www.notechstudios.com/">&larr; All NoTech Studios apps</a>
+</nav>
+
+<header>
+  <img class="icon" src="lockcaster_icon.png" alt="LockCaster icon" />
+  <div>
+    <h1>LockCaster</h1>
+    <span>by NoTech Studios</span>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>Your media.<br>Secure. Anywhere.</h2>
+  <p>Open your VeraCrypt-encrypted drives on your phone, then watch, view and cast your videos, photos and PDFs. Everything is decrypted on your phone only, and nothing is ever changed.</p>
+  <a class="download-btn" href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/app-release.apk">
+    Download
+  </a>
+  <a class="secondary-btn" href="#away">Windows relay (optional)</a>
+  <div class="version-note">Android 10+ &nbsp;·&nbsp; Free &nbsp;·&nbsp; No ads &nbsp;·&nbsp; No tracking</div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <div class="icon">&#128272;</div>
+    <h3>VeraCrypt on Your Phone</h3>
+    <p>Unlock VeraCrypt containers right on the phone — including hidden volumes and containers inside containers. Passwords are never saved.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#128450;</div>
+    <h3>Network Drives &amp; Phone Folders</h3>
+    <p>Browse the drive plugged into your router or any SMB share, plus folders and USB drives on the phone itself.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#127916;</div>
+    <h3>Built-in Viewers</h3>
+    <p>Smooth video player with double-tap skipping, photo viewer with slideshows, and a PDF reader — with thumbnails, search, sorting and favourites.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#128250;</div>
+    <h3>Cast to Your TV</h3>
+    <p>Send videos, photos and PDF pages to Chromecast and Google TV, Roku TVs, and DLNA TVs — with photo slideshows on the big screen.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#127968;</div>
+    <h3>Away From Home</h3>
+    <p>Reach your drive from anywhere through the optional LockCaster Relay on your home PC, over an encrypted TLS 1.3 connection.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#128737;</div>
+    <h3>Private by Design</h3>
+    <p>Strictly read-only. Nothing decrypted is written to storage, screenshots are blocked, and the app keeps no history or activity logs.</p>
+  </div>
+</section>
+
+<section class="screenshots">
+  <h2>Screenshots</h2>
+  <div class="screenshot-grid">
+    <img src="screenshot1.png" alt="LockCaster home screen with an unlocked VeraCrypt container, a phone folder and a network share" />
+    <img src="screenshot2.png" alt="Photo thumbnails in a folder" />
+    <img src="screenshot3.png" alt="Photo viewer with slideshow and cast buttons" />
+    <img src="screenshot4.png" alt="Built-in PDF reader" />
+  </div>
+</section>
+
+<section class="install">
+  <h2>How to install</h2>
+  <ol>
+    <li><a href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/app-release.apk">Download</a> the app to your Android device.</li>
+    <li>Open your device <strong>Settings → Security</strong> and enable <strong>Install unknown apps</strong> for your browser or Files app.</li>
+    <li>Open the downloaded APK file and tap <strong>Install</strong>.</li>
+    <li>Launch <strong>LockCaster</strong>, add your network share or a phone folder, and tap a VeraCrypt container to unlock it.</li>
+  </ol>
+
+  <h3 id="away">Optional: away from home</h3>
+  <p>To reach your drive over cellular or another Wi-Fi, run LockCaster Relay on a Windows PC at home that stays on:</p>
+  <ol>
+    <li><a href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay.exe">Download LockCaster Relay</a> on the PC and double-click it. Windows may warn that it's an unrecognised app: choose <strong>More info → Run anyway</strong>, then allow administrator access.</li>
+    <li>It installs itself as a background service, opens a port on your router if allowed, and shows a QR code and PIN.</li>
+    <li>In LockCaster, tap the globe icon, scan the code and enter the PIN. Away from home, LockCaster connects through the relay automatically.</li>
+  </ol>
+
+  <h3>Privacy</h3>
+  <p>LockCaster doesn't collect, store or share any personal data. It has no accounts, no analytics and no servers: it only talks to your own devices — your drive, your TVs and your own relay. Casting sends the media to your TV over your home network while you cast.</p>
+</section>
+
+<div class="support">
+  <p>Enjoying the app? Consider buying me a coffee!</p>
+  <a class="kofi-btn" href="https://ko-fi.com/notechstudios" target="_blank">&#9749; Tips and Donations</a>
+</div>
+
+<footer>
+  &copy; 2026 NoTech Studios
+</footer>
+
+</body>
+</html>
