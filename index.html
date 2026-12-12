@@ -292,6 +292,28 @@
       font-size: 0.88rem;
     }
 
+    .os-tabs { display: flex; gap: 8px; margin: 4px 0 14px; flex-wrap: wrap; }
+    .os-tabs button {
+      background: none; color: #aaa; font: inherit; font-size: 0.9rem; font-weight: 600;
+      padding: 7px 16px; border: 1px solid #2a3b55; border-radius: 8px; cursor: pointer;
+    }
+    .os-tabs button[aria-selected="true"] { background: #4da3ff; border-color: #4da3ff; color: #111; }
+    .os-panel[hidden] { display: none; }
+    .detected { font-size: 0.85rem; color: #666; margin-bottom: 6px; }
+    .cmd {
+      display: flex; align-items: flex-start; gap: 8px; background: #1a1a1a;
+      border: 1px solid #262626; border-radius: 8px; padding: 10px 12px; margin: 6px 0 4px;
+    }
+    .cmd code { background: none; padding: 0; flex: 1; word-break: break-all; line-height: 1.5; color: #ddd; }
+    .cmd button {
+      background: #2a3b55; color: #ddd; border: 0; border-radius: 6px; padding: 4px 10px;
+      font: inherit; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
+    }
+    .install details { margin-top: 14px; color: #888; font-size: 0.9rem; }
+    .install details summary { cursor: pointer; }
+    .install details ul { padding-left: 20px; line-height: 1.9; margin-top: 6px; }
+    .install details a { color: #4da3ff; }
+
     footer {
       border-top: 1px solid #1a1a1a;
       text-align: center;
@@ -322,7 +344,7 @@
   <a class="download-btn" href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/app-release.apk">
     Download
   </a>
-  <a class="secondary-btn" href="#away">Windows relay (optional)</a>
+  <a class="secondary-btn" href="#away" id="relay-btn">Home relay (optional)</a>
   <div class="version-note">Android 10+ &nbsp;·&nbsp; Free &nbsp;·&nbsp; No ads &nbsp;·&nbsp; No tracking</div>
 </section>
 
@@ -381,12 +403,89 @@
   </ol>
 
   <h3 id="away">Optional: away from home</h3>
-  <p>To reach your drive over cellular or another Wi-Fi, run LockCaster Relay on a Windows PC at home that stays on:</p>
-  <ol>
-    <li><a href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay.exe">Download LockCaster Relay</a> on the PC and double-click it. Windows may warn that it's an unrecognised app: choose <strong>More info → Run anyway</strong>, then allow administrator access.</li>
-    <li>It installs itself as a background service, opens a port on your router if allowed, and shows a QR code and PIN.</li>
-    <li>In LockCaster, tap the globe icon, scan the code and enter the PIN. Away from home, LockCaster connects through the relay automatically.</li>
-  </ol>
+  <p>To reach your drive over cellular or another Wi-Fi, run LockCaster Relay on a computer at home that stays on: a Windows PC, a Mac, or a Linux machine such as a Raspberry Pi.</p>
+  <div class="os-tabs" role="tablist">
+    <button role="tab" id="tab-windows" aria-controls="os-windows" aria-selected="true">Windows</button>
+    <button role="tab" id="tab-mac" aria-controls="os-mac" aria-selected="false">Mac</button>
+    <button role="tab" id="tab-linux" aria-controls="os-linux" aria-selected="false">Linux</button>
+  </div>
+  <div class="detected" id="detected" hidden></div>
+
+  <div class="os-panel" id="os-windows" role="tabpanel" aria-labelledby="tab-windows">
+    <ol>
+      <li><a href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay.exe">Download LockCaster Relay</a> on the PC and double-click it. Windows may warn that it's an unrecognised app: choose <strong>More info → Run anyway</strong>, then allow administrator access.</li>
+      <li>It installs itself as a background service, opens a port on your router if allowed, and shows a QR code and PIN.</li>
+      <li>In LockCaster, tap the globe icon, scan the code and enter the PIN. Away from home, LockCaster connects through the relay automatically.</li>
+    </ol>
+  </div>
+
+  <div class="os-panel" id="os-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+    <ol>
+      <li>Open <strong>Terminal</strong> (in Applications → Utilities) and paste this command. It picks the right version for your Mac (Apple silicon or Intel) by itself:
+        <div class="cmd"><code>curl -fLo lockcaster-relay https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay-macos-$(uname -m | sed 's/x86_64/intel/') &amp;&amp; chmod +x lockcaster-relay &amp;&amp; sudo ./lockcaster-relay setup</code><button type="button">Copy</button></div>
+      </li>
+      <li>Enter your Mac password when asked. The relay installs itself as a background service that starts with the Mac, opens a port on your router if allowed, and shows a QR code and PIN in the Terminal window.</li>
+      <li>In LockCaster, tap the globe icon, scan the code and enter the PIN. Away from home, LockCaster connects through the relay automatically.</li>
+    </ol>
+  </div>
+
+  <div class="os-panel" id="os-linux" role="tabpanel" aria-labelledby="tab-linux" hidden>
+    <ol>
+      <li>Open a terminal (or SSH in) and paste this command. It picks the right version for your machine (PC, 64-bit or 32-bit Raspberry Pi) by itself:
+        <div class="cmd"><code>curl -fLo lockcaster-relay https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay-linux-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/;s/armv[78].*/armv7/') &amp;&amp; chmod +x lockcaster-relay &amp;&amp; sudo ./lockcaster-relay setup</code><button type="button">Copy</button></div>
+      </li>
+      <li>The relay installs itself as a systemd service that starts with the computer, opens a port on your router if allowed, and shows a QR code and PIN in the terminal.</li>
+      <li>In LockCaster, tap the globe icon, scan the code and enter the PIN. Away from home, LockCaster connects through the relay automatically.</li>
+    </ol>
+  </div>
+
+  <details>
+    <summary>All relay downloads</summary>
+    <ul>
+      <li><a href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay.exe">Windows</a> (64-bit)</li>
+      <li><a href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay-macos-arm64">Mac with Apple silicon</a> (M1 and later) · <a href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay-macos-intel">Mac with Intel</a></li>
+      <li><a href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay-linux-x64">Linux PC</a> (64-bit) · <a href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay-linux-arm64">Linux ARM 64-bit</a> (Raspberry Pi 3/4/5, 64-bit OS) · <a href="https://github.com/notechstudios-tech/lockcaster-releases/releases/latest/download/lockcaster-relay-linux-armv7">Linux ARM 32-bit</a> (Raspberry Pi 2/3/4, 32-bit OS)</li>
+    </ul>
+    <p>On Mac and Linux, make a downloaded file runnable with <code>chmod +x</code> and start it with <code>sudo ./lockcaster-relay-… setup</code>. A Mac blocks files downloaded in a browser until you run <code>xattr -d com.apple.quarantine</code> on them; the Terminal command above avoids that.</p>
+  </details>
+
+  <script>
+    (function () {
+      // Pick the visitor's computer type; phones and unknown systems keep Windows.
+      var ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      var os = null;
+      if (/Android|iPhone|iPad|iPod/.test(ua) || (/Mac/.test(plat) && navigator.maxTouchPoints > 1)) os = null; // a phone or tablet
+      else if (/Win/.test(plat) || /Windows/.test(ua)) os = 'windows';
+      else if (/Mac/.test(plat) || /Mac OS X/.test(ua)) os = 'mac';
+      else if (/Linux|X11|CrOS/.test(plat + ua)) os = 'linux';
+      var names = { windows: 'Windows', mac: 'Mac', linux: 'Linux' };
+      function show(which) {
+        ['windows', 'mac', 'linux'].forEach(function (k) {
+          document.getElementById('tab-' + k).setAttribute('aria-selected', k === which ? 'true' : 'false');
+          document.getElementById('os-' + k).hidden = k !== which;
+        });
+      }
+      ['windows', 'mac', 'linux'].forEach(function (k) {
+        document.getElementById('tab-' + k).addEventListener('click', function () { show(k); });
+      });
+      if (os) {
+        show(os);
+        var d = document.getElementById('detected');
+        d.textContent = 'Showing ' + names[os] + ', detected from your browser.';
+        d.hidden = false;
+        document.getElementById('relay-btn').textContent = names[os] + ' relay (optional)';
+      }
+      document.querySelectorAll('.cmd button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var text = b.previousElementSibling.textContent;
+          navigator.clipboard.writeText(text).then(function () {
+            b.textContent = 'Copied';
+            setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+          });
+        });
+      });
+    })();
+  </script>
 
   <h3>Privacy</h3>
   <p>LockCaster doesn't collect, store or share any personal data. It has no accounts, no analytics and no servers: it only talks to your own devices — your drive, your TVs and your own relay. Casting sends the media to your TV over your home network while you cast.</p>
