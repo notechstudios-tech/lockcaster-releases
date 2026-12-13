@@ -58,6 +58,24 @@
       "url": "https://www.notechstudios.com/"
     },
     "description": "LockCaster is a free, secure media player for Android. Watch videos, play music, browse pictures and read documents, cast them to your TV and other devices, and open encrypted storage including VeraCrypt, Cryptomator and protected archives, at home or from anywhere. No ads, no tracking.",
+    "featureList": [
+      "Open VeraCrypt and TrueCrypt containers on Android",
+      "Open Cryptomator vaults",
+      "Open and create password-protected ZIP and 7z archives",
+      "Create VeraCrypt containers and Cryptomator vaults",
+      "Play media from SMB network shares, NAS and router USB drives",
+      "WebDAV and Nextcloud support",
+      "Cast to Chromecast, Google TV, Fire TV, Roku and DLNA TVs",
+      "Multi-room casting",
+      "Wake-on-LAN for TVs",
+      "DLNA media server",
+      "Video player with subtitles, audio tracks and resume",
+      "Background music player",
+      "Photo slideshows",
+      "PDF and text viewer",
+      "Video and voice messages and live video to TVs",
+      "Remote access through a home relay for Windows, macOS and Linux"
+    ],
     "url": "https://www.notechstudios.com/lockcaster-releases/",
     "image": "https://www.notechstudios.com/lockcaster-releases/lockcaster_icon.png"
   }
@@ -161,6 +179,10 @@
       gap: 24px;
     }
 
+    .feature.wide {
+      grid-column: 1 / -1;
+    }
+
     .feature {
       background: #161616;
       border: 1px solid #222;
@@ -212,6 +234,45 @@
 
     @media (max-width: 760px) {
       .screenshot-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .specs {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .specs h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .specs-intro {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .specs h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 22px 0 8px;
+    }
+
+    .specs ul {
+      padding-left: 20px;
+      color: #aaa;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .specs li {
+      margin-bottom: 4px;
+    }
+
+    .specs a {
+      color: inherit;
     }
 
     .install {
@@ -358,32 +419,37 @@
   <div class="feature">
     <div class="icon">&#128250;</div>
     <h3>Cast to Any Screen</h3>
-    <p>Send videos, pictures and PDFs to Chromecast, Google TV, Fire TV, Roku and smart TVs in a tap, even several at once, with slideshows on the big screen, and play music on Google and Nest speakers.</p>
+    <p>Send your videos, photos and documents to your TV or speakers in a tap, even to several rooms at once.</p>
   </div>
   <div class="feature">
     <div class="icon">&#127916;</div>
     <h3>Built-in Media Player</h3>
-    <p>A smooth video player with subtitles and resume, a music player that keeps playing in the background, a photo viewer with slideshows, and a PDF and text reader, with thumbnails, search, sorting and favourites.</p>
+    <p>Watch videos with subtitles, keep music playing in the background, browse photos as slideshows and read documents, all in one app.</p>
   </div>
   <div class="feature">
     <div class="icon">&#128272;</div>
     <h3>Encrypted Storage, Built In</h3>
-    <p>Open VeraCrypt and TrueCrypt containers, Cryptomator vaults and protected ZIP and 7z archives, and turn your files into new encrypted packages, including VeraCrypt containers.</p>
+    <p>Open your encrypted files and folders, including VeraCrypt and Cryptomator, right on your phone, and lock new ones with a password.</p>
   </div>
   <div class="feature">
     <div class="icon">&#128450;</div>
     <h3>Your Drives &amp; Your Phone</h3>
-    <p>Play media from the drive on your router, any network share, and folders or USB drives on your phone.</p>
+    <p>Play media from the drive on your home network, a cloud folder, or your phone's own storage.</p>
   </div>
   <div class="feature">
     <div class="icon">&#127968;</div>
     <h3>Access From Anywhere</h3>
-    <p>Reach your media over mobile data or any Wi-Fi through the optional LockCaster Relay at home, over an encrypted connection.</p>
+    <p>Away from home? Reach your files securely over mobile data with the free LockCaster Relay on your home computer.</p>
   </div>
   <div class="feature">
     <div class="icon">&#128737;</div>
     <h3>Secure by Design</h3>
-    <p>Passwords are never saved and keys stay in memory only. Nothing decrypted is written to storage, screenshots are blocked, and there's no tracking or activity history.</p>
+    <p>Passwords to your encrypted files are never saved, nothing decrypted is written to storage, screenshots are blocked, and there's no tracking.</p>
+  </div>
+  <div class="feature wide">
+    <div class="icon">&#128225;</div>
+    <h3>Share With Your TVs &amp; Go Live</h3>
+    <p>Share a folder with the TVs in your home, or send a video message or live video straight to the big screen.</p>
   </div>
 </section>
 
@@ -495,6 +561,74 @@
 
   <h3>Privacy</h3>
   <p>LockCaster doesn't collect, store or share any personal data. It has no accounts, no analytics and no servers: it only talks to your own devices — your drive, your TVs and your own relay. Casting sends the media to your TV over your home network while you cast.</p>
+</section>
+
+<section class="specs" id="technical-details">
+  <h2>Technical details</h2>
+  <p class="specs-intro">Everything LockCaster supports, for the curious.</p>
+  <h3>Encrypted storage</h3>
+  <ul>
+      <li><strong>VeraCrypt and TrueCrypt:</strong> open containers made with any VeraCrypt cipher (AES, Serpent, Twofish, Camellia, Kuznyechik and all cascades) and hash (SHA-512, SHA-256, Whirlpool, BLAKE2s, Streebog, RIPEMD-160), including hidden volumes and PIM. FAT, exFAT and NTFS inside, read-only</li>
+      <li><strong>Create VeraCrypt containers:</strong> AES with SHA-512, exFAT, ready to mount on Windows, Mac or Linux</li>
+      <li><strong>Cryptomator:</strong> open, create, and add or delete files in vaults (vault format 8)</li>
+      <li><strong>Archives:</strong> open, create, and add or delete files in password-protected ZIP (WinZip AES, ZipCrypto) and 7z (AES-256, LZMA/LZMA2, with hidden file names)</li>
+  </ul>
+  <h3>Where your media can be</h3>
+  <ul>
+      <li>SMB 2 and 3 network shares: router USB drives, NAS, Windows shared folders, with SMB 3 encryption (can be required per share)</li>
+      <li>WebDAV folders, such as Nextcloud or a NAS WebDAV server (read-only)</li>
+      <li>Folders and USB OTG drives on your phone</li>
+      <li>Follows Windows shortcuts (.lnk) on network shares</li>
+  </ul>
+  <h3>Casting</h3>
+  <ul>
+      <li>Chromecast and Google TV, without Google Play Services</li>
+      <li>Roku TVs and players, through a LockCaster channel installed from the app (needs Roku developer mode)</li>
+      <li>Fire TV, through a LockCaster receiver the app installs for you (needs Fire TV developer options)</li>
+      <li>DLNA / UPnP smart TVs and media players</li>
+      <li>Google and Nest speakers for music</li>
+      <li>Several screens at once (multi-room), and Wake-on-LAN to switch on TVs that are off</li>
+  </ul>
+  <h3>Share with your TVs (DLNA media server)</h3>
+  <ul>
+      <li>Shares one chosen folder, and only its videos, music and pictures</li>
+      <li>Every TV or app must be approved on your phone before it sees anything</li>
+      <li>Runs for a limited time (extendable by an hour), only on your home Wi-Fi, and stops when the time is up, when you leave home or when the vault is locked</li>
+      <li>Works with smart TVs and apps such as VLC</li>
+  </ul>
+  <h3>Messages and going live</h3>
+  <ul>
+      <li>Record a video or voice message and play it on the TVs and speakers you choose</li>
+      <li>Go live from your phone's camera to your TVs</li>
+      <li>Recordings are temporary</li>
+  </ul>
+  <h3>Media player</h3>
+  <ul>
+      <li>Video: MP4, MKV, WebM, MOV, M4V, AVI, TS, MPEG, 3GP (playback depends on your phone's video support)</li>
+      <li>Subtitles: SRT, VTT and ASS/SSA files next to the video, plus subtitles inside the video; choice of audio track; resume where you left off</li>
+      <li>Music: MP3, AAC/M4A, FLAC, Ogg, Opus, WAV, playing in the background with a folder queue</li>
+      <li>Pictures: JPEG, PNG, WebP, GIF, HEIC/HEIF, AVIF, BMP, with slideshows</li>
+      <li>Documents: PDF, plus a text viewer for TXT, Markdown, CSV, JSON, XML and log files</li>
+      <li>Thumbnails, search, sorting (name, date, size, length, resolution) and favourites</li>
+  </ul>
+  <h3>LockCaster Relay (optional)</h3>
+  <ul>
+      <li>Windows, macOS (Apple silicon and Intel) and Linux (x64, ARM64, ARMv7, e.g. Raspberry Pi)</li>
+      <li>Encrypted with TLS 1.3; pair your phone by scanning a QR code</li>
+      <li>Runs on your own computer; nothing passes through our servers</li>
+  </ul>
+  <h3>Security</h3>
+  <ul>
+      <li>Encryption keys are kept in memory only and never written to storage</li>
+      <li>Passwords to encrypted files are never saved; network share logins are stored encrypted with the Android Keystore</li>
+      <li>Screenshots and screen recording are blocked inside the app</li>
+      <li>No ads, no analytics, no tracking, no account. See the <a href="https://www.notechstudios.com/privacy/">privacy policy</a></li>
+  </ul>
+  <h3>Requirements</h3>
+  <ul>
+      <li>Android 10 or later</li>
+      <li>Permissions: network access (your shares and screens), camera (relay QR code, video messages), microphone (messages), notifications (playback and sharing status)</li>
+  </ul>
 </section>
 
 <div class="support">
