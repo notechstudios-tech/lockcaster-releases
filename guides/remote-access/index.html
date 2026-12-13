@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Reach Your Home Media from Anywhere on Android (LockCaster Relay) — LockCaster Guide</title>
+  <meta name="description" content="Watch the videos and files on your home NAS or router drive over mobile data or any Wi-Fi, with the free LockCaster Relay on a Windows, Mac or Linux computer. Encrypted, no cloud, no account.">
+  <link rel="canonical" href="https://www.notechstudios.com/lockcaster-releases/guides/remote-access/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Reach Your Home Media from Anywhere on Android (LockCaster Relay)">
+  <meta property="og:description" content="Watch the videos and files on your home NAS or router drive over mobile data or any Wi-Fi, with the free LockCaster Relay on a Windows, Mac or Linux computer. Encrypted, no cloud, no account.">
+  <meta property="og:url" content="https://www.notechstudios.com/lockcaster-releases/guides/remote-access/">
+  <meta property="og:image" content="https://www.notechstudios.com/lockcaster-releases/lockcaster_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Reach Your Home Media from Anywhere on Android (LockCaster Relay)",
+      "description": "Watch the videos and files on your home NAS or router drive over mobile data or any Wi-Fi, with the free LockCaster Relay on a Windows, Mac or Linux computer. Encrypted, no cloud, no account.",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "LockCaster",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/lockcaster-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/lockcaster-releases/guides/remote-access/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "LockCaster",
+          "item": "https://www.notechstudios.com/lockcaster-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/lockcaster-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Reach your home media from anywhere"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/lockcaster-releases/">LockCaster</a> › <a href="https://www.notechstudios.com/lockcaster-releases/guides/">Guides</a></nav>
+
+<header>
+  <img src="../../lockcaster_icon.png" alt="LockCaster icon">
+  <div><a class="name" href="https://www.notechstudios.com/lockcaster-releases/">LockCaster</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+
+<main>
+  <h1>How to Reach Your Home Media from Anywhere on Android</h1>
+  <p class="lead">At home, LockCaster connects straight to your network drive. Away from home, the free <strong>LockCaster Relay</strong> on a computer at home lets your phone reach the same drive over mobile data or any Wi-Fi, encrypted, with no cloud service and no account.</p>
+  <p class="meta">Updated December 13, 2026 · LockCaster 1.0.9</p>
+
+  <div class="box">
+    <p><strong>You'll need:</strong></p>
+    <ul>
+      <li>A network drive already set up in LockCaster: a router USB drive, NAS or Windows shared folder (see <a href="../network-drive-android/">how to add one</a>)</li>
+      <li>A computer at home that stays on: a Windows PC, a Mac, or a Linux machine such as a Raspberry Pi</li>
+      <li>A home internet connection that can accept incoming connections (most can; see troubleshooting)</li>
+    </ul>
+  </div>
+
+  <h2>Set it up</h2>
+  <ol class="steps">
+    <li>
+      <strong>Install the relay on your home computer.</strong> Follow the steps for your system on the <a href="https://www.notechstudios.com/lockcaster-releases/#away">LockCaster page</a>:
+      <ul>
+        <li><strong>Windows:</strong> download it and double-click it. If Windows warns that it's an unrecognised app, choose <em>More info → Run anyway</em>, then allow administrator access.</li>
+        <li><strong>Mac and Linux:</strong> paste the one-line command from the LockCaster page into Terminal. It picks the right version for your computer.</li>
+      </ul>
+      The relay installs itself as a background service that starts with the computer.
+    </li>
+    <li>
+      <strong>Let it open a port on your router.</strong> The relay asks your router to forward an internet port to it automatically. If the router doesn't allow that, the relay shows the exact port numbers to forward by hand in your router's settings.
+    </li>
+    <li>
+      <strong>Pair your phone.</strong> The relay shows a QR code and a PIN. In LockCaster, tap the <strong>globe icon</strong>, <span class="ui">Scan the QR code shown by LockCaster Relay</span>, then <span class="ui">Enter the PIN</span>: 8 characters, like <span class="ui">K7QD-2M9X</span>.
+    </li>
+    <li>
+      <strong>Test it.</strong> Turn off Wi-Fi on your phone so it's on mobile data, and tap <span class="ui">Test the connection now</span>. You should see <span class="ui">Connected through the home relay</span>.
+    </li>
+  </ol>
+  <p>That's it. Away from home, LockCaster connects through the relay automatically. At home, it connects directly as usual.</p>
+
+  <a class="cta" href="https://www.notechstudios.com/lockcaster-releases/">Get LockCaster, free</a>
+
+  <h2>Is it secure?</h2>
+  <ul>
+    <li>The connection is encrypted with <strong>TLS 1.3</strong>.</li>
+    <li>Your phone and the relay prove their identity to each other with certificates exchanged when you paired them, so there's no password to guess or steal.</li>
+    <li>The relay only reaches your drive's file share, nothing else on your network.</li>
+    <li>It runs on your own computer. Nothing passes through any server of ours.</li>
+    <li>To remove a phone, open the relay screen in LockCaster and tap <span class="ui">Forget this pairing</span>.</li>
+  </ul>
+
+  <h2>Troubleshooting</h2>
+  <h3>"Can't reach home right now"</h3>
+  <ul>
+    <li>Check that the home computer is on and not asleep, and that it's still connected to your network.</li>
+    <li>Check the port forward on your router. If you set it up by hand, give the computer a reserved address in your router's DHCP settings, so the forward keeps pointing at it.</li>
+  </ul>
+  <h3>The router won't forward a port automatically</h3>
+  <p>Some routers have automatic port forwarding (UPnP) turned off. Either turn it on in the router's settings, or add the forward by hand using the numbers the relay shows.</p>
+  <h3>It never works from outside</h3>
+  <p>Some internet providers, especially mobile and satellite home internet, share one internet address between many customers (called CGNAT), which blocks all incoming connections. Ask your provider for a public IP address.</p>
+  <h3>It works on Wi-Fi but the test fails</h3>
+  <p>The test is most meaningful on mobile data. On your home Wi-Fi, LockCaster connects directly and doesn't use the relay.</p>
+
+  <h2>More LockCaster guides</h2>
+  <ul>
+    <li><a href="../veracrypt-android/">How to Open a VeraCrypt Container on Android</a></li>
+    <li><a href="../cryptomator-android/">How to Open a Cryptomator Vault on Android</a></li>
+    <li><a href="../network-drive-android/">How to Play Media from a NAS, Router USB Drive or Nextcloud on Android</a></li>
+    <li><a href="../cast-to-tv/">How to Cast from Android to Roku, Fire TV, Chromecast or a Smart TV</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/lockcaster-releases/guides/">LockCaster Help &amp; Guides</a>, or the full feature list in LockCaster's <a href="https://www.notechstudios.com/lockcaster-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

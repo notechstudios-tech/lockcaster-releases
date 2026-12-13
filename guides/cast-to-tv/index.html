@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Cast from Android to Roku, Fire TV, Chromecast or a Smart TV — LockCaster Guide</title>
+  <meta name="description" content="Cast videos, photos, PDFs and music from your Android phone to Chromecast, Google TV, Roku, Fire TV, DLNA smart TVs and Google or Nest speakers, even several rooms at once, with the free LockCaster app.">
+  <link rel="canonical" href="https://www.notechstudios.com/lockcaster-releases/guides/cast-to-tv/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Cast from Android to Roku, Fire TV, Chromecast or a Smart TV">
+  <meta property="og:description" content="Cast videos, photos, PDFs and music from your Android phone to Chromecast, Google TV, Roku, Fire TV, DLNA smart TVs and Google or Nest speakers, even several rooms at once, with the free LockCaster app.">
+  <meta property="og:url" content="https://www.notechstudios.com/lockcaster-releases/guides/cast-to-tv/">
+  <meta property="og:image" content="https://www.notechstudios.com/lockcaster-releases/lockcaster_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Cast from Android to Roku, Fire TV, Chromecast or a Smart TV",
+      "description": "Cast videos, photos, PDFs and music from your Android phone to Chromecast, Google TV, Roku, Fire TV, DLNA smart TVs and Google or Nest speakers, even several rooms at once, with the free LockCaster app.",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "LockCaster",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/lockcaster-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/lockcaster-releases/guides/cast-to-tv/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "LockCaster",
+          "item": "https://www.notechstudios.com/lockcaster-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/lockcaster-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Cast to Roku, Fire TV, Chromecast or a smart TV"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/lockcaster-releases/">LockCaster</a> › <a href="https://www.notechstudios.com/lockcaster-releases/guides/">Guides</a></nav>
+
+<header>
+  <img src="../../lockcaster_icon.png" alt="LockCaster icon">
+  <div><a class="name" href="https://www.notechstudios.com/lockcaster-releases/">LockCaster</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+
+<main>
+  <h1>How to Cast from Android to Roku, Fire TV, Chromecast or a Smart TV</h1>
+  <p class="lead">LockCaster casts your videos, photos, PDFs and music to almost any TV or speaker in your home, from your phone, a network drive or even an encrypted container, and can play on several screens at once.</p>
+  <p class="meta">Updated December 13, 2026 · LockCaster 1.0.9</p>
+
+  <div class="box">
+    <p><strong>Works with:</strong></p>
+    <ul>
+      <li><strong>Chromecast and Google TV</strong>, with no extra setup (Google Play Services aren't needed)</li>
+      <li><strong>DLNA / UPnP smart TVs</strong> and media players</li>
+      <li><strong>Google and Nest speakers</strong>, for music</li>
+      <li><strong>Roku</strong> TVs and players, after a one-time setup</li>
+      <li><strong>Fire TV</strong>, after a one-time setup (not the newest Fire TVs with Vega OS)</li>
+    </ul>
+  </div>
+
+  <h2>Cast in a few taps</h2>
+  <ol class="steps">
+    <li><strong>Connect your phone to the same Wi-Fi as the TV</strong>, and turn the TV on.</li>
+    <li><strong>Open a video, photo, PDF or song</strong> in LockCaster.</li>
+    <li><strong>Tap the cast icon</strong> at the top of the screen. LockCaster looks for TVs and speakers on your Wi-Fi.</li>
+    <li><strong>Pick a TV or speaker.</strong> Casting starts as soon as it's ready, which can take up to a minute the first time.</li>
+    <li><strong>Control it from your phone:</strong> play, pause, skip 10 seconds, and move to the next video. Tap the cast icon again to stop casting.</li>
+  </ol>
+
+  <a class="cta" href="https://www.notechstudios.com/lockcaster-releases/">Get LockCaster, free</a>
+
+  <h2>Several rooms at once</h2>
+  <p>In the list of TVs, <strong>tick several</strong> to play on all of them at once. Each one starts as soon as it's ready, so screens can be up to a couple of seconds apart. That's why it works best in different rooms.</p>
+
+  <h2>Turn on a TV that's off</h2>
+  <p>LockCaster remembers TVs you've cast to. When one is switched off, it shows as <span class="ui">Off · tap to turn it on and cast</span>. Tap it and LockCaster wakes it up, then casts. This works with Roku TVs and with TVs that can be woken over the network (Wake-on-LAN), if that's turned on in the TV's settings.</p>
+
+  <h2>Photos, PDFs and music</h2>
+  <ul>
+    <li><strong>Photos:</strong> cast a picture, or start a <span class="ui">Slideshow</span> on the big screen and choose how often it moves to the next one.</li>
+    <li><strong>PDFs:</strong> cast a document to show it on the big screen.</li>
+    <li><strong>Music:</strong> cast to a Google or Nest speaker, or to a TV. A folder plays as a queue.</li>
+  </ul>
+
+  <h2>One-time setup for Roku</h2>
+  <p>LockCaster installs its own small player channel on your Roku, once. For that, Roku's developer mode has to be on:</p>
+  <ol>
+    <li>In LockCaster, pick your Roku and tap <span class="ui">Show Developer Settings on the TV</span>. (Or press <strong>Home ×3, Up ×2, Right, Left, Right, Left, Right</strong> on the Roku remote.)</li>
+    <li>On the TV, choose <strong>Enable installer and restart</strong>, accept the agreement and set a password.</li>
+    <li>When the TV has restarted, tap <span class="ui">Continue</span> and enter that <span class="ui">Developer password</span>. LockCaster installs its player, and you're ready to cast.</li>
+  </ol>
+  <p>Roku allows only one developer channel at a time. If another one is installed, LockCaster asks before replacing it.</p>
+
+  <h2>One-time setup for Fire TV</h2>
+  <p>LockCaster installs its own small player app on your Fire TV, once:</p>
+  <ol>
+    <li>On the TV, open <strong>Settings → My Fire TV → Developer options</strong>. (No Developer options? Open <strong>Settings → My Fire TV → About</strong> and select the device name 7 times.)</li>
+    <li>Turn on <strong>ADB debugging</strong>.</li>
+    <li>In LockCaster, tap <span class="ui">Continue</span>. The TV asks whether to allow this phone: choose <strong>Allow</strong> (tick <em>Always allow from this computer</em> to skip this next time).</li>
+  </ol>
+  <p>The newest Fire TVs, which run Vega OS, can't run LockCaster's player.</p>
+
+  <h2>Share a folder with your TVs instead</h2>
+  <p>Some TVs prefer to browse for themselves. Open a folder, then <span class="ui">⋮</span> → <span class="ui">Share with TVs…</span> turns your phone into a DLNA media server for that one folder. Each TV must be approved on your phone before it sees anything, and sharing stops by itself after a set time, when you leave your home Wi-Fi, or when the vault it's in is locked.</p>
+
+  <h2>Privacy while casting</h2>
+  <p>While you cast, the media travels to the TV over your home Wi-Fi, unencrypted, like any other casting app. File names aren't sent, and casting stops as soon as you stop it. Nothing goes through the internet or any server of ours.</p>
+
+  <h2>Troubleshooting</h2>
+  <h3>The TV doesn't show up</h3>
+  <ul>
+    <li>Make sure the TV is on and on the same Wi-Fi as your phone. Guest networks often block casting.</li>
+    <li>Turn off any VPN on the phone while casting. VPN apps usually block devices on your home network.</li>
+  </ul>
+  <h3>Roku refuses to connect</h3>
+  <p>On the Roku, open <strong>Settings → System → Advanced system settings → Control by mobile apps</strong> and make sure <strong>Network access</strong> isn't set to <em>Limited</em>.</p>
+  <h3>The video won't play on the TV</h3>
+  <p>Some TVs can't play every video format. Try a different TV, or a Chromecast or Google TV, which handle the most formats.</p>
+
+  <h2>More LockCaster guides</h2>
+  <ul>
+    <li><a href="../veracrypt-android/">How to Open a VeraCrypt Container on Android</a></li>
+    <li><a href="../cryptomator-android/">How to Open a Cryptomator Vault on Android</a></li>
+    <li><a href="../network-drive-android/">How to Play Media from a NAS, Router USB Drive or Nextcloud on Android</a></li>
+    <li><a href="../remote-access/">How to Reach Your Home Media from Anywhere on Android (LockCaster Relay)</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/lockcaster-releases/guides/">LockCaster Help &amp; Guides</a>, or the full feature list in LockCaster's <a href="https://www.notechstudios.com/lockcaster-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

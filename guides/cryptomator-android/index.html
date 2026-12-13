@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Open a Cryptomator Vault on Android — LockCaster Guide</title>
+  <meta name="description" content="Open, create and update Cryptomator vaults on Android with the free LockCaster app, from your phone, a USB drive, a network share or Nextcloud. Step by step.">
+  <link rel="canonical" href="https://www.notechstudios.com/lockcaster-releases/guides/cryptomator-android/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Open a Cryptomator Vault on Android">
+  <meta property="og:description" content="Open, create and update Cryptomator vaults on Android with the free LockCaster app, from your phone, a USB drive, a network share or Nextcloud. Step by step.">
+  <meta property="og:url" content="https://www.notechstudios.com/lockcaster-releases/guides/cryptomator-android/">
+  <meta property="og:image" content="https://www.notechstudios.com/lockcaster-releases/lockcaster_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Open a Cryptomator Vault on Android",
+      "description": "Open, create and update Cryptomator vaults on Android with the free LockCaster app, from your phone, a USB drive, a network share or Nextcloud. Step by step.",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "LockCaster",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/lockcaster-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/lockcaster-releases/guides/cryptomator-android/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "LockCaster",
+          "item": "https://www.notechstudios.com/lockcaster-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/lockcaster-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Open a Cryptomator vault on Android"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/lockcaster-releases/">LockCaster</a> › <a href="https://www.notechstudios.com/lockcaster-releases/guides/">Guides</a></nav>
+
+<header>
+  <img src="../../lockcaster_icon.png" alt="LockCaster icon">
+  <div><a class="name" href="https://www.notechstudios.com/lockcaster-releases/">LockCaster</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+
+<main>
+  <h1>How to Open a Cryptomator Vault on Android</h1>
+  <p class="lead">LockCaster, a free media player and file viewer, opens Cryptomator vaults on your Android phone, plays and shows what's inside, and can create new vaults and add or delete files, all without an account.</p>
+  <p class="meta">Updated December 13, 2026 · LockCaster 1.0.9</p>
+
+  <div class="box">
+    <p><strong>You'll need:</strong></p>
+    <ul>
+      <li>An Android phone or tablet with Android 10 or later</li>
+      <li>Your Cryptomator vault folder and its password</li>
+      <li>A vault made with Cryptomator 1.6 or later (vault format 8)</li>
+    </ul>
+  </div>
+
+  <h2>Open a vault</h2>
+  <ol class="steps">
+    <li>
+      <strong>Install LockCaster.</strong> It's free, with no ads and no account. Download it from the <a href="https://www.notechstudios.com/lockcaster-releases/">LockCaster page</a>.
+    </li>
+    <li>
+      <strong>Add the place where your vault is.</strong>
+      <ul>
+        <li><strong>On your phone or a USB drive</strong>, for example a folder your cloud app keeps in sync: tap <span class="ui">Add phone folder</span> and pick the folder that contains the vault.</li>
+        <li><strong>On a router drive, NAS or computer:</strong> tap <span class="ui">Add share</span> and choose <span class="ui">Network share</span>.</li>
+        <li><strong>On Nextcloud or another WebDAV server:</strong> tap <span class="ui">Add share</span> and choose <span class="ui">WebDAV</span>. See <a href="../network-drive-android/">how to add a network drive or Nextcloud</a>.</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Open the vault folder and tap its key file.</strong> Every Cryptomator vault folder contains a file named <span class="ui">vault.cryptomator</span>, next to <span class="ui">masterkey.cryptomator</span>. Tap either one.
+    </li>
+    <li>
+      <strong>Enter the vault password</strong> and tap <span class="ui">Unlock</span>.
+    </li>
+    <li>
+      <strong>Browse and play.</strong> The vault opens like a normal folder, with its real file names. Videos, music, photos, PDFs and text files open in LockCaster's built-in viewers, and you can cast them to your TV.
+    </li>
+    <li>
+      <strong>Lock it when you're done.</strong> Open the <span class="ui">⋮</span> menu and tap <span class="ui">Lock volume</span>.
+    </li>
+  </ol>
+
+  <a class="cta" href="https://www.notechstudios.com/lockcaster-releases/">Get LockCaster, free</a>
+
+  <h2>Create a new vault</h2>
+  <ol>
+    <li>Go to the files you want to protect, open the <span class="ui">⋮</span> menu and tap <span class="ui">Select…</span>, then tick the files and folders.</li>
+    <li>Tap <span class="ui">Encrypt…</span>.</li>
+    <li>Go to the folder where the new vault should be, and tap <span class="ui">Save here</span>.</li>
+    <li>Choose <span class="ui">Cryptomator vault</span>, give it a <span class="ui">Vault folder name</span>, enter the password twice, and confirm.</li>
+  </ol>
+  <p>Your original files are left untouched. The new vault opens with Cryptomator on any computer or phone, and with LockCaster.</p>
+  <div class="box"><p><strong>Keep your password safe.</strong> It isn't saved anywhere. If it's forgotten, the files in the vault can't be recovered.</p></div>
+
+  <h2>Add or delete files in a vault</h2>
+  <p>This works for vaults on your phone, a USB drive or a network share. Vaults on WebDAV, such as Nextcloud, open read-only.</p>
+  <ul>
+    <li><strong>Add:</strong> unlock the vault first. Then select the files to add (<span class="ui">⋮</span> → <span class="ui">Select…</span>), tap <span class="ui">Encrypt…</span>, open the folder inside the unlocked vault where they should go, and tap <span class="ui">Save here</span>. LockCaster asks <em>"Add to this vault?"</em>: tap <span class="ui">Add</span>. Files with the same name get a number added, so nothing is replaced.</li>
+    <li><strong>Delete:</strong> inside the unlocked vault, open <span class="ui">⋮</span> → <span class="ui">Select…</span>, tick the files and tap <span class="ui">Delete</span>.</li>
+  </ul>
+
+  <h2>Is it secure?</h2>
+  <ul>
+    <li>Your vault password is never saved, and the vault key stays in memory only.</li>
+    <li>Nothing decrypted is written to your phone's storage.</li>
+    <li>Screenshots and screen recording are blocked inside LockCaster.</li>
+    <li>LockCaster has no ads, analytics or tracking. See the <a href="https://www.notechstudios.com/privacy/">privacy policy</a>.</li>
+  </ul>
+
+  <h2>Troubleshooting</h2>
+  <h3>"That password didn't work"</h3>
+  <p>Check capital letters and special characters that differ between keyboard layouts. Cryptomator passwords are case-sensitive.</p>
+  <h3>The vault won't open at all</h3>
+  <p>LockCaster supports vault format 8, used by Cryptomator 1.6 and later. A very old vault can be upgraded by opening it once in the current Cryptomator desktop app.</p>
+  <h3>Recently added files are missing</h3>
+  <p>If the vault is synced by a cloud app, make sure the sync has finished on the phone, or open the vault from Nextcloud directly over WebDAV.</p>
+
+  <h2>More LockCaster guides</h2>
+  <ul>
+    <li><a href="../veracrypt-android/">How to Open a VeraCrypt Container on Android</a></li>
+    <li><a href="../network-drive-android/">How to Play Media from a NAS, Router USB Drive or Nextcloud on Android</a></li>
+    <li><a href="../cast-to-tv/">How to Cast from Android to Roku, Fire TV, Chromecast or a Smart TV</a></li>
+    <li><a href="../remote-access/">How to Reach Your Home Media from Anywhere on Android (LockCaster Relay)</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/lockcaster-releases/guides/">LockCaster Help &amp; Guides</a>, or the full feature list in LockCaster's <a href="https://www.notechstudios.com/lockcaster-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

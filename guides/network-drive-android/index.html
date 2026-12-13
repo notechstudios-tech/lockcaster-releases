@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Play Media from a NAS, Router USB Drive or Nextcloud on Android — LockCaster Guide</title>
+  <meta name="description" content="Watch videos, play music and view photos from a NAS, the USB drive on your router, a Windows shared folder or Nextcloud on Android, with the free LockCaster app. Step by step.">
+  <link rel="canonical" href="https://www.notechstudios.com/lockcaster-releases/guides/network-drive-android/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Play Media from a NAS, Router USB Drive or Nextcloud on Android">
+  <meta property="og:description" content="Watch videos, play music and view photos from a NAS, the USB drive on your router, a Windows shared folder or Nextcloud on Android, with the free LockCaster app. Step by step.">
+  <meta property="og:url" content="https://www.notechstudios.com/lockcaster-releases/guides/network-drive-android/">
+  <meta property="og:image" content="https://www.notechstudios.com/lockcaster-releases/lockcaster_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Play Media from a NAS, Router USB Drive or Nextcloud on Android",
+      "description": "Watch videos, play music and view photos from a NAS, the USB drive on your router, a Windows shared folder or Nextcloud on Android, with the free LockCaster app. Step by step.",
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "LockCaster",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/lockcaster-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/lockcaster-releases/guides/network-drive-android/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "LockCaster",
+          "item": "https://www.notechstudios.com/lockcaster-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/lockcaster-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Play media from a NAS, router drive or Nextcloud"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/lockcaster-releases/">LockCaster</a> › <a href="https://www.notechstudios.com/lockcaster-releases/guides/">Guides</a></nav>
+
+<header>
+  <img src="../../lockcaster_icon.png" alt="LockCaster icon">
+  <div><a class="name" href="https://www.notechstudios.com/lockcaster-releases/">LockCaster</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+
+<main>
+  <h1>How to Play Media from a NAS, Router USB Drive or Nextcloud on Android</h1>
+  <p class="lead">LockCaster plays videos, music, photos and documents straight from the drives on your home network and from Nextcloud, without copying them to your phone first. It's free, with no ads and no account.</p>
+  <p class="meta">Updated December 13, 2026 · LockCaster 1.0.9</p>
+
+  <div class="box">
+    <p><strong>Works with:</strong></p>
+    <ul>
+      <li><strong>Network shares (SMB 2 and 3):</strong> a USB drive plugged into your router, a NAS (Synology, QNAP and others), or a shared folder on a Windows PC</li>
+      <li><strong>WebDAV:</strong> Nextcloud, or the WebDAV server on many NAS devices</li>
+    </ul>
+  </div>
+
+  <h2>Router drive, NAS or Windows shared folder</h2>
+  <ol class="steps">
+    <li>
+      <strong>Install LockCaster</strong> from the <a href="https://www.notechstudios.com/lockcaster-releases/">LockCaster page</a>, and make sure your phone is on your home Wi-Fi.
+    </li>
+    <li>
+      <strong>Tap <span class="ui">Add share</span> and choose <span class="ui">Network share</span>.</strong>
+    </li>
+    <li>
+      <strong>Find your drive.</strong> Tap <span class="ui">Find drives on this network</span>, or type the <span class="ui">Router / server address</span> yourself (often <span class="ui">192.168.1.1</span> for a router drive).
+    </li>
+    <li>
+      <strong>Sign in.</strong> Enter the <span class="ui">Username</span> and <span class="ui">Password</span> for the drive. Leave the username blank for guest access, if your router or NAS allows it.
+    </li>
+    <li>
+      <strong>Pick the share.</strong> Tap <span class="ui">Choose</span> next to <span class="ui">Share name</span> to see the shared folders, and pick one.
+    </li>
+    <li>
+      <strong>Tap <span class="ui">Save</span>.</strong> The drive now appears in LockCaster. Tap it to browse, and tap any video, song, photo or PDF to open it.
+    </li>
+  </ol>
+
+  <h3>Tips</h3>
+  <ul>
+    <li><strong>Router USB drive:</strong> turn on file sharing (sometimes called Samba, network storage or USB sharing) in your router's settings first.</li>
+    <li><strong>Windows PC:</strong> share the folder in Windows (right-click → Properties → Sharing), and sign in with your Windows account name and password.</li>
+    <li><strong>Encryption:</strong> turn on <span class="ui">Require encryption</span> to make LockCaster refuse to connect unless the drive encrypts the connection (SMB 3). Many NAS devices support it; many routers don't.</li>
+    <li><strong>Windows domain:</strong> only if your server needs it, open <span class="ui">Advanced</span> and fill in <span class="ui">Domain / workgroup</span>. Usually leave it blank.</li>
+  </ul>
+
+  <a class="cta" href="https://www.notechstudios.com/lockcaster-releases/">Get LockCaster, free</a>
+
+  <h2>Nextcloud or another WebDAV server</h2>
+  <ol class="steps">
+    <li><strong>Tap <span class="ui">Add share</span> and choose <span class="ui">WebDAV</span>.</strong></li>
+    <li>
+      <strong>Enter the address.</strong> For Nextcloud it looks like <span class="ui">https://&lt;server&gt;/remote.php/dav/files/&lt;user&gt;/</span>. For a NAS, use the WebDAV address from its settings.
+    </li>
+    <li>
+      <strong>Enter your username and password.</strong> For Nextcloud, create an <strong>app password</strong> (in Nextcloud: Settings → Security) and use that instead of your main password.
+    </li>
+    <li>
+      <strong>Turn on <span class="ui">Require encryption</span></strong> to refuse connections that aren't <span class="ui">https://</span>, then tap <span class="ui">Save</span>.
+    </li>
+  </ol>
+  <p>A NAS at home often uses its own certificate instead of one from a known authority. LockCaster asks you to confirm it the first time, then remembers it, and warns you if it ever changes. WebDAV folders open read-only.</p>
+
+  <h2>What you can do once connected</h2>
+  <ul>
+    <li>Play videos with subtitles and resume, keep music playing in the background, view photos as slideshows, read PDFs and text files</li>
+    <li><a href="../cast-to-tv/">Cast to your TV or speakers</a>, even several rooms at once</li>
+    <li>Open encrypted <a href="../veracrypt-android/">VeraCrypt containers</a> and <a href="../cryptomator-android/">Cryptomator vaults</a> stored on the drive</li>
+    <li>Reach your network drive <a href="../remote-access/">away from home</a> with the LockCaster Relay</li>
+  </ul>
+
+  <h2>Is it secure?</h2>
+  <ul>
+    <li>Saved logins are stored encrypted on your phone with the Android Keystore.</li>
+    <li>With <span class="ui">Require encryption</span> on, LockCaster only connects over an encrypted connection.</li>
+    <li>LockCaster talks only to your own drives. It has no ads, analytics or tracking. See the <a href="https://www.notechstudios.com/privacy/">privacy policy</a>.</li>
+  </ul>
+
+  <h2>Troubleshooting</h2>
+  <h3>The drive isn't found</h3>
+  <ul>
+    <li>Make sure the phone is on the same Wi-Fi as the drive, and that file sharing is turned on for it.</li>
+    <li>Type the address instead of searching. A router drive is usually at the router's address, often 192.168.1.1 or 192.168.0.1.</li>
+    <li>LockCaster uses SMB 2 and 3. Very old routers and drives that only speak SMB 1 can't be used.</li>
+  </ul>
+  <h3>"Require encryption" won't connect</h3>
+  <p>The drive doesn't offer SMB 3 encryption. Turn it on in the drive's settings if it can, or turn off <span class="ui">Require encryption</span> for that share.</p>
+  <h3>Nextcloud says the login is wrong</h3>
+  <p>Use an app password, and check that the address ends in <span class="ui">/remote.php/dav/files/&lt;user&gt;/</span> with your own Nextcloud user name.</p>
+  <h3>Videos stutter</h3>
+  <p>Wi-Fi speed limits playback. Move closer to your router, or use 5 GHz Wi-Fi.</p>
+
+  <h2>More LockCaster guides</h2>
+  <ul>
+    <li><a href="../veracrypt-android/">How to Open a VeraCrypt Container on Android</a></li>
+    <li><a href="../cryptomator-android/">How to Open a Cryptomator Vault on Android</a></li>
+    <li><a href="../cast-to-tv/">How to Cast from Android to Roku, Fire TV, Chromecast or a Smart TV</a></li>
+    <li><a href="../remote-access/">How to Reach Your Home Media from Anywhere on Android (LockCaster Relay)</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/lockcaster-releases/guides/">LockCaster Help &amp; Guides</a>, or the full feature list in LockCaster's <a href="https://www.notechstudios.com/lockcaster-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
