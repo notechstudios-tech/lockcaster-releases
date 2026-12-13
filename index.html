@@ -91,6 +91,8 @@
     }
 
     .site-nav {
+      display: flex;
+      justify-content: space-between;
       padding: 12px 32px;
       border-bottom: 1px solid #1a1a1a;
     }
@@ -178,6 +180,16 @@
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 24px;
     }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #4da3ff;
+      text-decoration: none;
+    }
+
+    .card-link:hover { text-decoration: underline; }
 
     .feature.wide {
       grid-column: 1 / -1;
@@ -392,6 +404,7 @@
 
 <nav class="site-nav">
   <a href="https://www.notechstudios.com/">&larr; All NoTech Studios apps</a>
+  <a href="https://www.notechstudios.com/lockcaster-releases/guides/">Help &amp; Guides</a>
 </nav>
 
 <header>
@@ -430,6 +443,7 @@
     <div class="icon">&#128272;</div>
     <h3>Encrypted Storage, Built In</h3>
     <p>Open your encrypted files and folders, including VeraCrypt and Cryptomator, right on your phone, and lock new ones with a password.</p>
+    <a class="card-link" href="https://www.notechstudios.com/lockcaster-releases/guides/veracrypt-android/">How to open VeraCrypt on Android &rarr;</a>
   </div>
   <div class="feature">
     <div class="icon">&#128450;</div>
@@ -561,6 +575,14 @@
 
   <h3>Privacy</h3>
   <p>LockCaster doesn't collect, store or share any personal data. It has no accounts, no analytics and no servers: it only talks to your own devices — your drive, your TVs and your own relay. Casting sends the media to your TV over your home network while you cast.</p>
+</section>
+
+<section class="specs" id="guides">
+  <h2>Help &amp; Guides</h2>
+  <ul>
+    <li><a href="https://www.notechstudios.com/lockcaster-releases/guides/veracrypt-android/">How to open a VeraCrypt container on Android</a></li>
+    <li><a href="https://www.notechstudios.com/lockcaster-releases/guides/">All LockCaster guides</a></li>
+  </ul>
 </section>
 
 <section class="specs" id="technical-details">
