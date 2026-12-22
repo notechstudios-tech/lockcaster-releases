@@ -49,7 +49,7 @@
         "@type": "TechArticle",
         "headline": "How to Open a VeraCrypt Container on Android",
         "description": "Open VeraCrypt and TrueCrypt containers on Android with the free LockCaster app, from phone storage, a USB drive or a network share.",
-        "dateModified": "2026-12-13",
+        "dateModified": "2026-12-22",
         "author": { "@type": "Organization", "name": "NoTech Studios", "url": "https://www.notechstudios.com/" },
         "about": { "@type": "SoftwareApplication", "name": "LockCaster", "operatingSystem": "Android", "url": "https://www.notechstudios.com/lockcaster-releases/" },
         "mainEntityOfPage": "https://www.notechstudios.com/lockcaster-releases/guides/veracrypt-android/"
@@ -79,7 +79,7 @@
 <main>
   <h1>How to Open a VeraCrypt Container on Android</h1>
   <p class="lead">VeraCrypt has no official Android app. LockCaster, a free media player and file viewer, opens VeraCrypt and TrueCrypt containers right on your phone, whether the container is on the phone, on a USB drive, or on a network drive at home.</p>
-  <p class="meta">Updated December 13, 2026 · LockCaster 1.0.9</p>
+  <p class="meta">Updated December 22, 2026 · LockCaster 1.0.10</p>
 
   <div class="box">
     <p><strong>You'll need:</strong></p>
@@ -108,6 +108,7 @@
     </li>
     <li>
       <strong>Enter your password.</strong> Type the container's password. If you set a PIM, enter it too; otherwise leave it blank. Leave <span class="ui">Hash algorithm</span> on <span class="ui">Auto-detect</span> unless you know which one you used (picking it makes unlocking faster). Then tap <span class="ui">Unlock</span>.
+      <p>If the container uses keyfiles, tap <span class="ui">Use keyfiles…</span> and pick the same files you chose when you made it, in any order. Add the password too if it has one.</p>
       <p>Unlocking can take a few seconds. That's VeraCrypt's deliberately slow key check, which protects your container against password guessing.</p>
     </li>
     <li>
@@ -126,6 +127,7 @@
     <li><strong>All hash algorithms</strong>: SHA-512, SHA-256, Whirlpool, BLAKE2s, Streebog and RIPEMD-160, detected automatically</li>
     <li><strong>Hidden volumes</strong>: enter the hidden volume's password and LockCaster opens the hidden volume</li>
     <li><strong>PIM</strong> (Personal Iterations Multiplier)</li>
+    <li><strong>Keyfiles</strong>: one or more, with or without a password</li>
     <li><strong>TrueCrypt</strong> containers</li>
     <li><strong>File systems inside</strong>: FAT, exFAT and NTFS</li>
     <li><strong>Large containers</strong>: LockCaster reads only the parts it needs, so even very large containers on a network drive open without copying them to your phone</li>
@@ -134,7 +136,6 @@
   <h3>Current limits</h3>
   <ul>
     <li><strong>Existing containers open read-only.</strong> You can view, play and cast your files, but not add or change files inside an existing container. (LockCaster can create <em>new</em> VeraCrypt containers from your files.)</li>
-    <li><strong>Keyfiles aren't supported yet.</strong> Containers that need a keyfile in addition to the password can't be opened for now.</li>
     <li><strong>File containers only.</strong> Encrypted partitions and whole encrypted drives aren't supported.</li>
   </ul>
 
@@ -152,7 +153,7 @@
   <ul>
     <li>Check the PIM: leave it blank if you never set one, or enter exactly the number you chose.</li>
     <li>Check your keyboard: capital letters, and special characters that differ between keyboard layouts.</li>
-    <li>If the container also needs a keyfile, it can't be opened yet (see the limits above).</li>
+    <li>If the container uses keyfiles, add every one of them with <span class="ui">Use keyfiles…</span>. A missing or different keyfile gives the same message as a wrong password.</li>
   </ul>
   <h3>The file doesn't offer "Unlock with VeraCrypt"</h3>
   <p>If the file has a video, music or picture extension, a tap opens it in the viewer instead. Long-press it and choose <span class="ui">Unlock with VeraCrypt</span>.</p>
