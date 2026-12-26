@@ -70,6 +70,7 @@
       "Wake-on-LAN for TVs",
       "DLNA media server",
       "Video player with subtitles, audio tracks and resume",
+      "Plays old formats too: Windows Media (WMV, WMA), MPEG-1 and MPEG-2, Dolby Digital and DTS sound",
       "On-device subtitle translation and captions from speech",
       "Background music player",
       "Photo slideshows",
@@ -637,14 +638,15 @@
   </ul>
   <h3>Media player</h3>
   <ul>
-      <li>Video: MP4, MKV, WebM, MOV, M4V, AVI, TS, MPEG, 3GP (playback depends on your phone's video support)</li>
+      <li>Video: MP4, MKV, WebM, MOV, M4V, AVI, TS, MPEG (MPEG-1 and MPEG-2), VOB, FLV, 3GP, and Windows Media (WMV, ASF)</li>
+      <li>Old formats your phone can't play itself, such as Windows Media video and sound, MPEG-1/2 video and Dolby Digital, DTS or MP2 sound, are decoded by LockCaster with FFmpeg (64-bit phones), on the phone only: most TVs can't play Windows Media when cast</li>
       <li>Subtitles: SRT, VTT and ASS/SSA files next to the video, plus subtitles inside the video; choice of audio track; resume where you left off</li>
       <li>Translated subtitles: Spanish, German and French subtitle files translated into English as you watch, under CC</li>
       <li>Captions from speech (beta): English captions for videos without subtitles, made from what's said in English or translated from other languages. Live as you watch, or prepared in advance for the whole video and saved, so each video is only listened to once</li>
       <li>Translation and speech recognition run entirely on your phone; nothing is sent anywhere. Each language or the speech model is a one-time download (about 70 MB per language, 158 MB for speech; 64-bit phones)</li>
       <li>Watch tab: Continue watching, next episode (carrying on into the next season's folder), watched marks, and a history you can turn off or clear</li>
       <li>Playlists: hand-picked from several places, or a link to a folder that stays up to date, plus a Favourites playlist; shuffle, resume and reorder</li>
-      <li>Music: MP3, AAC/M4A, FLAC, Ogg, Opus, WAV, playing in the background with a folder queue</li>
+      <li>Music: MP3, AAC/M4A, FLAC, Ogg, Opus, WAV, WMA, MP2, AC-3, playing in the background with a folder queue</li>
       <li>Pictures: JPEG, PNG, WebP, GIF, HEIC/HEIF, AVIF, BMP, with slideshows</li>
       <li>Documents: PDF, plus a text viewer for TXT, Markdown, CSV, JSON, XML and log files</li>
       <li>Thumbnails, search, sorting (name, date, size, length, resolution) and favourites</li>
@@ -668,6 +670,7 @@
   <h3>Requirements</h3>
   <ul>
       <li>Android 10 or later</li>
+      <li>Open-source parts include FFmpeg (GNU LGPL 2.1), whose unmodified source and build script come with each release on GitHub; see ⋮ → About and licences in the app</li>
       <li>Permissions: network access (your shares and screens), camera (relay QR code, video messages), microphone (messages), notifications (playback and sharing status)</li>
   </ul>
 </section>
