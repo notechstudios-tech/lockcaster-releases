@@ -621,7 +621,7 @@
       <li>Google and Nest speakers for music</li>
       <li>Several screens at once (multi-room), and Wake-on-LAN to switch on TVs that are off</li>
       <li>Subtitles on the TV: subtitle files next to the video show on Chromecast, Roku, Fire TV and DLNA TVs, as chosen in the phone's player, including translated subtitles and captions prepared in advance</li>
-      <li>Checks the sound before casting to a Chromecast, and warns if it can't play it (DTS, Dolby TrueHD)</li>
+      <li>Videos a TV can't play itself (Windows Media, MPEG-1/2, Flash video, AVI, or sound like DTS) are converted on the phone as they play and streamed to the TV; pause and seek from the phone</li>
   </ul>
   <h3>Share with your TVs (DLNA media server)</h3>
   <ul>
@@ -639,13 +639,14 @@
   <h3>Media player</h3>
   <ul>
       <li>Video: MP4, MKV, WebM, MOV, M4V, AVI, TS, MPEG (MPEG-1 and MPEG-2), VOB, FLV, 3GP, and Windows Media (WMV, ASF)</li>
-      <li>Old formats your phone can't play itself, such as Windows Media video and sound, MPEG-1/2 video and Dolby Digital, DTS or MP2 sound, are decoded by LockCaster with FFmpeg (64-bit phones), on the phone only: most TVs can't play Windows Media when cast</li>
+      <li>Old formats your phone can't play itself, such as Windows Media video and sound, MPEG-1/2 video and Dolby Digital, DTS or MP2 sound, are decoded by LockCaster with FFmpeg (64-bit phones); it also takes over when the phone's own decoder can't start on a video</li>
       <li>Subtitles: SRT, VTT and ASS/SSA files next to the video, plus subtitles inside the video; choice of audio track; resume where you left off</li>
       <li>Translated subtitles: Spanish, German and French subtitle files translated into English as you watch, under CC</li>
       <li>Captions from speech (beta): English captions for videos without subtitles, made from what's said in English or translated from other languages. Live as you watch, or prepared in advance for the whole video and saved, so each video is only listened to once</li>
       <li>Translation and speech recognition run entirely on your phone; nothing is sent anywhere. Each language or the speech model is a one-time download (about 70 MB per language, 158 MB for speech; 64-bit phones)</li>
       <li>Watch tab: Continue watching, next episode (carrying on into the next season's folder), watched marks, and a history you can turn off or clear</li>
-      <li>Playlists: hand-picked from several places, or a link to a folder that stays up to date, plus a Favourites playlist; shuffle, resume and reorder</li>
+      <li>Playlists: hand-picked from several places, or a link to a folder (and the folders inside it) that stays up to date, plus a Favourites playlist; shuffle, resume and reorder. Tens of thousands of videos are fine</li>
+      <li>A picture of the moment you drag the progress bar to, before you let go</li>
       <li>Music: MP3, AAC/M4A, FLAC, Ogg, Opus, WAV, WMA, MP2, AC-3, playing in the background with a folder queue</li>
       <li>Pictures: JPEG, PNG, WebP, GIF, HEIC/HEIF, AVIF, BMP, with slideshows</li>
       <li>Documents: PDF, plus a text viewer for TXT, Markdown, CSV, JSON, XML and log files</li>
